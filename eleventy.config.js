@@ -112,9 +112,11 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("isUpcoming", (d) => isUpcoming(d, BUILD));
 
   // Split a list of dated items (talks, workshops) into upcoming and past at build time.
+  // An optional `until` (YYYY-MM-DD, the last day of a multi-day meeting) decides the split
+  // when the talk's own day is not known; `date` still sets what is displayed.
   // key names the date field; for workshops pass "end".
-  eleventyConfig.addFilter("upcoming", (items, key = "date") => (items || []).filter((t) => isUpcoming(t[key], BUILD)));
-  eleventyConfig.addFilter("past", (items, key = "date") => (items || []).filter((t) => !isUpcoming(t[key], BUILD)));
+  eleventyConfig.addFilter("upcoming", (items, key = "date") => (items || []).filter((t) => isUpcoming(t.until || t[key], BUILD)));
+  eleventyConfig.addFilter("past", (items, key = "date") => (items || []).filter((t) => !isUpcoming(t.until || t[key], BUILD)));
 
   // Upcoming items soonest first (the data lists newest first).
   eleventyConfig.addFilter("soonestFirst", (items, key = "date") => [...(items || [])].sort((a, b) => {
@@ -136,7 +138,7 @@ export default function (eleventyConfig) {
         groups.push(g);
       }
       if (t.slides && !g.slides) g.slides = t.slides;   // one deck per talk: the newest entry's
-      g.occasions.push({ ...t, upcoming: isUpcoming(t.date, BUILD) });
+      g.occasions.push({ ...t, upcoming: isUpcoming(t.until || t.date, BUILD) });
     }
     return groups;
   });
