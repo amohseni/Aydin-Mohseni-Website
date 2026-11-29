@@ -115,6 +115,9 @@ export default function (eleventyConfig) {
   // An optional `until` (YYYY-MM-DD, the last day of a multi-day meeting) decides the split
   // when the talk's own day is not known; `date` still sets what is displayed.
   // key names the date field; for workshops pass "end".
+  // The figure archive (src/_data/figures.yml): the figure in a home-page slot, and figures by status.
+  eleventyConfig.addFilter("figureForSlot", (figs, slot) => (figs || []).find((f) => f.status === "home" && f.slot === slot) || null);
+  eleventyConfig.addFilter("figuresWithStatus", (figs, status) => (figs || []).filter((f) => f.status === status));
   eleventyConfig.addFilter("upcoming", (items, key = "date") => (items || []).filter((t) => isUpcoming(t.until || t[key], BUILD)));
   eleventyConfig.addFilter("past", (items, key = "date") => (items || []).filter((t) => !isUpcoming(t.until || t[key], BUILD)));
 

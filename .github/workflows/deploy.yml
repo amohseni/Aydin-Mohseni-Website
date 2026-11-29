@@ -104,6 +104,9 @@ jobs:
         run: |
           node tools/test-models-agency.mjs
           node tools/test-models-community.mjs
+          node tools/test-models-funding.mjs
+          node tools/test-models-causation.mjs
+          node tools/test-models-mutualism.mjs
 
       - name: Check links, alt text, dashes and meta tags
         # The primer is copied in after this check (step below), so its link is allowed here.
