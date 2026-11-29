@@ -133,6 +133,7 @@ const HOW_HTML = `
 \\[\\dot{x}_i = x_i\\big((Ax)_i - x^{\\top}\\!Ax\\big),\\]
 <p>with payoff matrix</p>
 \\[A = ${MATRIX_TEX}.\\]
+<p><strong>One attractor, two readings.</strong> Read as a population, <i>x<sub>i</sub></i> is the share of a population using strategy <i>i</i>, and strategies that do better than average spread: selection, as in biological and cultural evolution. Read as a learner, <i>x<sub>i</sub></i> is one agent's probability of choosing action <i>i</i>. She keeps a score for each action, adds the payoff it would earn against her own current mixture (self-play), and chooses with probabilities proportional to the exponentials of the scores (exponential weights, or softmax). In continuous time her probabilities obey exactly the equation above, so she traces the same attractor; with small steps she follows it closely. Bayesian updating has the same form: each hypothesis is reweighted in proportion to how well it predicted. The reading matters in one place. A learner who reinforces only the payoffs she happens to sample, rather than expected payoffs, did not trace the attractor in simulations run for this figure: she ended at the boundary.</p>
 <p>The center is the only interior equilibrium, and it is unstable. Orbits spiral away from it onto a strange attractor, and nearby starts separate at an average rate of about 0.16 per unit of time (the largest Lyapunov exponent, estimated numerically), so the long-run path cannot be predicted. New starts are drawn near the center, because starts far from it can run to the boundary.</p>
 <p><strong>Why four strategies.</strong> With three, the state space is a triangle, and by the Poincar&eacute;&ndash;Bendixson theorem a bounded orbit in the plane can only approach an equilibrium, a cycle, or a chain of equilibria. Chaos needs three dimensions, so four strategies.</p>
 <p>The four-strategy replicator dynamics is equivalent to a three-species Lotka&ndash;Volterra system (Hofbauer 1981), in which Arneodo, Coullet and Tresser (1980) found this attractor. Skyrms (1992) gave numerical evidence of chaos with four strategies. <span data-verify="matrix confirmed from Sandholm's Dynamo gallery and his 2007 survey; the section number comes from the 2009 draft table of contents; the printed book was not checked">Sandholm (2010, &sect;9.3) presents this game.</span> The orbit is computed in your browser by fourth-order Runge&ndash;Kutta, step 0.002.</p>
@@ -142,6 +143,11 @@ J. Hofbauer (1981), &ldquo;On the occurrence of limit cycles in the Volterra-Lot
 B. Skyrms (1992), &ldquo;Chaos in game dynamics,&rdquo; <i>Journal of Logic, Language and Information</i> 1(2), 111-130, <a href="https://doi.org/10.1007/BF00171693">doi:10.1007/BF00171693</a>.<br>
 W. H. Sandholm (2010), <i>Population Games and Evolutionary Dynamics</i>, MIT Press.</p>
 `;
+
+const READINGS = {
+  pop: { bars: "shares of four strategies", text: "Population reading: each point is a population, given by the shares using four strategies. Strategies that do better than average spread. This is selection, the process behind biological and cultural evolution." },
+  learn: { bars: "her probabilities of four actions", text: "Learner reading: each point is one learner's probabilities of four actions. She shifts weight toward actions that would pay more than her average (exponential weights, as in a softmax). Her probabilities obey the same equation, so she traces the same attractor." }
+};
 
 const ARIA = "Animated orbit of the replicator dynamics for a four-strategy game, drawn inside a slowly rotating tetrahedron whose corners are the four strategies. Starting near the center, the orbit spirals outward and traces a strange attractor.";
 
@@ -188,9 +194,11 @@ export function mount(container, options = {}) {
 <p id="${id}-desc" class="model-desc${options.visibleDescription ? "" : " visually-hidden"}">${options.description || "The replicator dynamics for four strategies has no stable resting point inside the tetrahedron of population states. Its orbits fold into a strange attractor, so small differences in where a population starts grow until its path cannot be predicted. Drag the figure, or use the arrow keys, to rotate it."}</p>
 <div class="model-controls">
   <span class="model-actions"><button type="button" data-act="pause">Pause</button><button type="button" data-act="restart">New start</button></span>
+  <span class="segmented" role="group" aria-label="Reading"><button type="button" data-act="rPop" aria-pressed="true">Population</button><button type="button" data-act="rLearn" aria-pressed="false">Learner</button></span>
   <label>Speed <input type="range" data-act="speed" min="-2" max="3.6" step="0.1" value="2.4" aria-valuetext="5.28 times"></label>
   <span class="model-hint" aria-hidden="true">Drag to rotate</span>
 </div>
+<p class="model-desc chaos-reading" aria-live="polite" data-act="reading"></p>
 <details class="model-how"><summary>How it works</summary><div class="model-how-body">${HOW_HTML}</div></details>`;
     container.appendChild(root);
     canvas = root.querySelector("canvas");
@@ -214,6 +222,7 @@ export function mount(container, options = {}) {
   let stepCarry = 0, appear = 0, runMs = 0;
   const BG_RESTART_MS = 5 * 60 * 1000;   // the background starts a new orbit every 5 minutes of motion, so it never looks frozen
   const stats = { frames: 0, work: 0, maxWork: 0 };
+  let reading = options.reading === "learn" ? "learn" : "pop";
 
   function newStart() { return randomStart(rng); }
 
@@ -363,6 +372,24 @@ export function mount(container, options = {}) {
     return n;
   }
 
+  // Hero mode: the current state as four bars, top left, labeled by the reading.
+  function drawBars(ctx, tk) {
+    const x = traj.x, fs = W < 560 ? 12 : 13, bw = W < 560 ? 9 : 11, gap = 5, hMax = W < 560 ? 34 : 44;
+    const x0 = 6, base = 10 + fs * 1.5 + hMax;
+    ctx.save();
+    ctx.font = `${fs}px "CMU Sans Serif", "Latin Modern Sans", system-ui, sans-serif`;
+    ctx.fillStyle = tk["--fg-2"]; ctx.textAlign = "left"; ctx.textBaseline = "top";
+    ctx.fillText(READINGS[reading].bars, x0, 6);
+    for (let i = 0; i < 4; i++) {
+      const bx = x0 + i * (bw + gap), h = Math.max(1, x[i] * hMax);
+      ctx.fillStyle = rgba(tk["--fg-2"], 0.18); ctx.fillRect(bx, base - hMax, bw, hMax);
+      ctx.fillStyle = tk["--red"]; ctx.fillRect(bx, base - h, bw, h);
+      ctx.fillStyle = tk["--fg-2"]; ctx.textAlign = "center";
+      ctx.fillText(String(i + 1), bx + bw / 2, base + 3);
+    }
+    ctx.restore();
+  }
+
   function draw(now) {
     const ctx = sizer.ctx, tk = tokens.get(), dark = isDark(tk);
     sizer.clear();
@@ -390,6 +417,7 @@ export function mount(container, options = {}) {
         ctx.fillText(String(i + 1), v[0] + (dx / d) * 13, v[1] + (dy / d) * 13);
       });
       ctx.restore();
+      drawBars(ctx, tk);
     }
 
     // Fading previous orbit after a restart.
@@ -481,6 +509,16 @@ export function mount(container, options = {}) {
   const cleanups = [];
   if (!isBg) {
     controls.restart.addEventListener("click", () => restart(!reduced));
+    const setReading = (r) => {
+      reading = r;
+      controls.rPop.setAttribute("aria-pressed", String(r === "pop"));
+      controls.rLearn.setAttribute("aria-pressed", String(r === "learn"));
+      controls.reading.textContent = READINGS[r].text;
+      if (!loop.running) draw(performance.now());
+    };
+    controls.rPop.addEventListener("click", () => setReading("pop"));
+    controls.rLearn.addEventListener("click", () => setReading("learn"));
+    setReading(reading);
     controls.pause.addEventListener("click", () => {
       // A plain action button whose label changes (no aria-pressed: the red pressed style
       // marks a selected mode, not a stopped animation).
