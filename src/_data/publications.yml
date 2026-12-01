@@ -128,7 +128,7 @@
     pdf: "/wp-content/uploads/2024/06/Mohseni-et-al-2023-Media-Biases-and-the-Public-Understanding-of-Science.pdf"
     journal: "https://doi.org/10.5840/philtopics202250220"
     model: "https://amohseni.shinyapps.io/Reporting-and-Bias-Beta/"
-    code: "https://github.com/amohseni/ConfirmationBias-News-BeliefPolarization"
+    code: "https://github.com/amohseni/Reporting-and-Bias-Alpha"
     preprint: "https://doi.org/10.31222/osf.io/hpks9"
   strand: metascience
   selected: true

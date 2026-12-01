@@ -85,6 +85,9 @@ export default function (eleventyConfig) {
   }
 
   eleventyConfig.addDataExtension("yml,yaml", (contents) => yaml.load(contents));
+  // SITE_PREVIEW=1: the build served at /test/ from the `preview` branch (see deploy.yml). Every page
+  // is kept out of search engines and carries a banner saying it is not the live site.
+  eleventyConfig.addGlobalData("sitePreview", process.env.SITE_PREVIEW === "1");
   eleventyConfig.addGlobalData("build", { date: BUILD, iso: BUILD.toISOString().slice(0, 10), year: BUILD.getUTCFullYear() });
 
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
@@ -112,9 +115,14 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("isUpcoming", (d) => isUpcoming(d, BUILD));
 
   // Split a list of dated items (talks, workshops) into upcoming and past at build time.
+  // An optional `until` (YYYY-MM-DD, the last day of a multi-day meeting) decides the split
+  // when the talk's own day is not known; `date` still sets what is displayed.
   // key names the date field; for workshops pass "end".
-  eleventyConfig.addFilter("upcoming", (items, key = "date") => (items || []).filter((t) => isUpcoming(t[key], BUILD)));
-  eleventyConfig.addFilter("past", (items, key = "date") => (items || []).filter((t) => !isUpcoming(t[key], BUILD)));
+  // The figure archive (src/_data/figures.yml): the figure in a home-page slot, and figures by status.
+  eleventyConfig.addFilter("figureForSlot", (figs, slot) => (figs || []).find((f) => f.status === "home" && f.slot === slot) || null);
+  eleventyConfig.addFilter("figuresWithStatus", (figs, status) => (figs || []).filter((f) => f.status === status));
+  eleventyConfig.addFilter("upcoming", (items, key = "date") => (items || []).filter((t) => isUpcoming(t.until || t[key], BUILD)));
+  eleventyConfig.addFilter("past", (items, key = "date") => (items || []).filter((t) => !isUpcoming(t.until || t[key], BUILD)));
 
   // Upcoming items soonest first (the data lists newest first).
   eleventyConfig.addFilter("soonestFirst", (items, key = "date") => [...(items || [])].sort((a, b) => {
@@ -136,7 +144,7 @@ export default function (eleventyConfig) {
         groups.push(g);
       }
       if (t.slides && !g.slides) g.slides = t.slides;   // one deck per talk: the newest entry's
-      g.occasions.push({ ...t, upcoming: isUpcoming(t.date, BUILD) });
+      g.occasions.push({ ...t, upcoming: isUpcoming(t.until || t.date, BUILD) });
     }
     return groups;
   });

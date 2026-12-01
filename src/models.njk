@@ -9,12 +9,8 @@ description: "Interactive computational models by Aydin Mohseni, from his papers
 {%- set home = '/' | url -%}
 {%- set researchModels = models | whereKind("research") -%}
 {%- set teachingModels = models | whereKind("teaching") -%}
-{%- set live = [
-  { title: "Chaos on the simplex", href: home ~ "#dynamics", summary: "The replicator dynamics for a four-strategy game, whose orbits fold into a strange attractor." },
-  { title: "Refining a hypothesis space", href: home ~ "#strand-ai-safety", summary: "Bayesian updating within a partition with a catch-all, which splits into new hypotheses as it gains probability." },
-  { title: "A community learning on a network", href: home ~ "#strand-metascience", summary: "Agents try two actions and share results with their neighbors, settling on the better action or locking in on the worse." },
-  { title: "Reflection", href: home ~ "#strand-methods", summary: "Simulated futures of a Bayesian agent's credence, whose average stays level, against an agent who expects to change its mind." }
-] -%}
+{%- set live = figures | figuresWithStatus("home") -%}
+{%- set archived = figures | figuresWithStatus("archive") -%}
 
 {% macro card(m) -%}
 <li class="card" id="model-{{ m.slug }}"{% if m.verify %} data-verify="{{ m.verify_note }}"{% endif %}>
@@ -56,10 +52,10 @@ description: "Interactive computational models by Aydin Mohseni, from his papers
 {% endcall %}
 
 {% call section("On this site", "on-this-site") %}
-<p>Four small models run live on the home page, one above the research strands and one in each strand. They are written for this site, and each has a &ldquo;How it works&rdquo; note that gives its sources.</p>
+<p>Small live figures written for this site. {{ live.length }} run on the home page now; earlier ones stay in the <a href="{{ '/figures/' | url }}">figure archive</a>. Each has a &ldquo;How it works&rdquo; note that gives its sources.</p>
 <ul class="featured">
   {%- for l in live %}
-  <li><span class="t"><a href="{{ l.href }}">{{ l.title }}</a></span><span class="d">{{ l.summary }}</span></li>
+  <li><span class="t"><a href="{{ '/figures/' | url }}#fig-{{ l.id }}">{{ l.title }}</a></span><span class="d">{{ l.summary }}</span></li>
   {%- endfor %}
 </ul>
 {% endcall %}

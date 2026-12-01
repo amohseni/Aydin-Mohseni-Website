@@ -1,6 +1,7 @@
 # Research strands for the home page. Strand names and topic lists from the CV research summary.
 # Essays are built only from sourced descriptions; each paragraph lists its sources (`sources`),
-# repeated with detail in docs/CONTENT-AUDIT.md. Model ids per docs/BRIEF.md.
+# repeated with detail in docs/CONTENT-AUDIT.md. Each strand's figure is the one in src/_data/figures.yml
+# whose slot is the strand's slug.
 # Paragraphs are plain text; the template links paper titles to /research/#pub-<slug>
 # using the `links` map (title string -> slug), and co-inquirers' names (coinquirers.yml
 # `display`) to their sites. A paragraph with `verify` (a note) is marked data-verify, with the
@@ -9,12 +10,10 @@
 - slug: ai-safety
   title: "AI safety"
   topics: "AI agent foundations, value learning and alignment, automated research"
-  model: hypotheses
-  caption: "A learner's hypotheses about a coin's chance of heads, each cell as tall as its probability, with a catch-all for the values it has not named. When the catch-all grows probable enough, it splits into new named hypotheses."
   essay:
     - text: "My work on agency focuses especially on artificial intelligence: the foundations of AI safety, agency, and alignment. With Daniel Herrmann I direct ∃xProof AI, an AI safety research group that uses decision and game theory, mechanistic interpretability, and philosophical analysis to understand advanced AI systems as agents."
       sources: ["old home page bio", "exproof.ai index.html", "exproof.ai people.html", "CV research summary"]
-    - text: "Standard decision theory lets an agent learn about the world while its values stay fixed. In Learning the Value of Value Learning, Alex J. London and Aydin extend the Jeffrey–Bolker framework so that values themselves can be refined, and prove a value-of-information theorem for this refinement. Between agents, mutual refinement tends to turn zero-sum games into positive-sum ones."
+    - text: "Standard decision theory lets an agent learn about the world while its values stay fixed. In Learning the Value of Value Learning, Alex J. London and I extend the Jeffrey–Bolker framework so that values themselves can be refined, and prove a value-of-information theorem for this refinement. Between agents, mutual refinement tends to turn zero-sum games into positive-sum ones."
       sources: ["arXiv:2511.17714 abstract", "exproof.ai value-uncertainty.html"]
     - text: "With Daniel Herrmann, Benjamin A. Levinstein and Bruce Rushing, I show that causal reasoning in structural causal models reduces to subjective probability once interventions are treated as events in the world. With L. G. Demo, I treat alignment as a principal-agent problem, with formal models of delegation, incentives and misalignment between a principal and a more capable agent."
       sources: ["exproof.ai publications.html (Bayesian Reduction of Causation summary)", "exproof.ai delegation.html"]
@@ -32,8 +31,6 @@
 - slug: metascience
   title: "Metascience"
   topics: "Grant funding, replication crisis, social epistemology of science"
-  model: community
-  caption: "Twelve agents try two actions, one slightly better, and share results with the agents they are linked to. A node's shade is its credence that the better action is better. Blue: the community settles on it. Red: it locks in on the worse one."
   essay:
     - text: "My metascience work asks how scientific communities produce knowledge, and how to do it better. I study grant funding, the replication crisis, and the social epistemology of science, using Bayesian inference, game theory, network theory, and agent-based models."
       sources: ["old home page bio", "CV research summary"]
@@ -52,8 +49,6 @@
   title: "Methods"
   subtitle: "Formal epistemology and game theory"
   topics: "Bayesian epistemology, decision theory, evolutionary game theory"
-  model: reflection
-  caption: "Possible futures of an agent's credence that a coin is biased toward heads, simulated from its own probabilities. For a Bayesian, their average (red) stays level, as Reflection requires. The toggle shows an agent who expects to change its mind."
   essay:
     - text: "I also study the tools themselves: when different models of evolution, such as the replicator dynamics and the Moran process, disagree about what evolves, and why; and when equilibrium concepts pick out the outcomes that matter for evolution and when they miss them."
       sources: ["CV research summary (methods)", "old Research page summaries of Stochastic Stability and Disagreements between Dynamics and Limitations of Equilibrium Concepts in Evolutionary Games"]

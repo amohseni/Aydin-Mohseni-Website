@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+title: Figures
+permalink: /figures/
+description: "Live figures written for this site by Aydin Mohseni: the ones on the home page now, and earlier ones."
+---
+{%- from "partials/macros.njk" import section, model with context -%}
+{%- set live = figures | figuresWithStatus("home") -%}
+{%- set archived = figures | figuresWithStatus("archive") -%}
+
+<section class="hero page-head" aria-labelledby="f-title">
+  <h1 id="f-title">Figures</h1>
+  <p class="lede">Live figures written for this site, each from my own work or the work it builds on. The home page shows a few at a time; the rest are kept here.</p>
+  <p class="who"><a href="#on-home">On the home page</a> ({{ live.length }}) · <a href="#archive">Archive</a> ({{ archived.length }})</p>
+</section>
+
+{% call section("On the home page", "on-home", wide=true) %}
+{%- for f in live %}
+<h2 id="fig-{{ f.id }}">{{ f.title }}</h2>
+{{ model(f.id, caption=f.caption, options=f.options or {}, id="figure-" ~ f.id, aspect=f.aspect) }}
+{%- endfor %}
+{% endcall %}
+
+{% call section("Archive", "archive", wide=true) %}
+{%- for f in archived %}
+<h2 id="fig-{{ f.id }}">{{ f.title }}</h2>
+{{ model(f.id, caption=f.caption, options=f.options or {}, id="figure-" ~ f.id, aspect=f.aspect) }}
+{%- endfor %}
+{% endcall %}

@@ -1,0 +1,20 @@
+# A push to the `preview` branch rebuilds the site from main, which also builds the preview
+# branch at /test/ (see deploy.yml). Deploys run only from main, so this workflow just starts one.
+
+name: Rebuild with preview
+
+on:
+  push:
+    branches: [preview]
+
+permissions:
+  actions: write
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start the deploy workflow on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main

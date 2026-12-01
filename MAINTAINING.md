@@ -14,7 +14,8 @@ How Aydin and Claude keep the site current. Content lives in YAML files; templat
 | A workshop page | `src/_data/workshops.yml` |
 | A collaborator's name, website or shared works | `src/_data/coinquirers.yml` |
 | An infographic or sketch | `src/_data/sketchbook.yml` (images in `src/assets/img/`) |
-| A research strand's essay, model or selected works | `src/_data/strands.yml` |
+| A research strand's essay or selected works | `src/_data/strands.yml` |
+| A live figure on the home page or in the archive, and its caption | `src/_data/figures.yml` (code in `src/assets/js/models/`) |
 | Anything on the CV | `cv/amohseni.CV.tex` |
 | An old CV address that should serve the current CV | `src/_data/legacy_cv_paths.yml` |
 | An old address that should redirect | the list at the top of `src/redirects/redirects.njk` |
@@ -45,22 +46,32 @@ node tools/check_layout.mjs
 node tools/check_consistency.mjs
 node tools/test-models-agency.mjs
 node tools/test-models-community.mjs
+node tools/test-models-funding.mjs
+node tools/test-models-causation.mjs
+node tools/test-models-mutualism.mjs
 ```
 
-The link check, the layout check and the two model tests also run in CI and stop a deploy that fails them. The consistency check only prints differences. What each check covers is in `README.md` and `STYLE.md`.
+The link check, the layout check and the model tests also run in CI and stop a deploy that fails them. The consistency check only prints differences. What each check covers is in `README.md` and `STYLE.md`.
 
 ## Monthly steward routine
 
 Once a month (a scheduled Claude session, or by hand), in this order:
 
 1. **Pull** the repository and build it.
-2. **Run all the checks (the three checks and the two model tests).** Fix broken links and layout problems; for each difference the consistency check prints, find which source is right (publisher record first, then the CV) and correct the other.
+2. **Run all the checks (the three checks and the model tests).** Fix broken links and layout problems; for each difference the consistency check prints, find which source is right (publisher record first, then the CV) and correct the other.
 3. **Talks.** Compare `talks.yml` with the CV's Presentations section and Aydin's calendar. Add new talks; confirm dates of upcoming ones.
 4. **Publications.** For each work under review or in progress, check arXiv, PhilSci-Archive and the journal for a new version or a publication record. Update status, links and citation details from those records only.
 5. **CV.** Confirm the CV in the repository is the current one, and that its date line is current.
 6. **External links.** Open the links to co-inquirers' sites, apps (shinyapps.io) and code repositories; replace or remove dead ones.
 7. **Open questions.** Read `docs/OPEN-QUESTIONS.md`; ask Aydin the ones only he can answer, in one batched list.
 8. **Deploy.** Commit with a message that lists what changed, push, and confirm the workflow run is green and the live site shows the change.
+
+## Figures: the archive and the landing page
+
+Every live figure written for the site is a module in `src/assets/js/models/<id>.js` with an entry in `src/_data/figures.yml`. The home page shows the figures whose `status` is `home`, one per slot (`dynamics` above the strands, then one per strand). `/figures/` shows all of them, home and archive.
+
+- **Refresh the landing page about once a term.** Build one new figure from recent work, or bring one back from the archive. Set the old figure's `status` to `archive` and give the new one its `slot`. Captions lead with the finding, in the first person where they speak for Aydin.
+- **A new figure.** Write the module (pure functions exported for a test, `mount(container, options)`, Day and Night colors through `TokenWatcher`, a still frame under reduced motion, a "How it works" note with sources), a test in `tools/test-models-<id>.mjs`, and a lab page in `src/lab/` (`DEV_PAGES=1 npx eleventy --serve`). Screenshot it at 390px and 1100px in both themes before it goes on the home page. Never show results from an in-progress paper that Aydin has not cleared for the site.
 
 ## Division of labor
 
