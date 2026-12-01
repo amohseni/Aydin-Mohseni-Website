@@ -3,6 +3,10 @@
 # Runs on every push to main, nightly (so upcoming talks move to past without a commit),
 # and by hand from the Actions tab (workflow_dispatch).
 #
+# Preview: if a branch named `preview` exists, its version of the site is built too and served at
+# /test/ (aydinmohseni.com/test/), with a banner and noindex on every page. The live site is always
+# built from main. A push to `preview` starts this workflow on main (preview-trigger.yml).
+#
 # PATH_PREFIX: the github.io preview is served under /<repository>/, so every internal URL
 # needs that prefix; on the custom domain it is "/". By default the workflow reads the prefix from
 # GitHub Pages itself (the base_path output of actions/configure-pages: "/<repository>" for the
@@ -130,6 +134,23 @@ jobs:
           mkdir -p _site/teaching
           cp -r "$RUNNER_TEMP/primer/docs" _site/teaching/primer-on-ai
           test -f _site/teaching/primer-on-ai/index.html
+
+      - name: Build the preview at /test/ from the preview branch
+        # Optional: skipped if there is no `preview` branch. Built with the preview branch's own code
+        # and data; a failure here never blocks the live site.
+        continue-on-error: true
+        run: |
+          if git fetch --depth 1 origin preview; then
+            git worktree add "$RUNNER_TEMP/preview" FETCH_HEAD
+            cd "$RUNNER_TEMP/preview"
+            npm ci
+            PATH_PREFIX="${PATH_PREFIX%/}/test/" SITE_PREVIEW=1 npx eleventy --output="$GITHUB_WORKSPACE/_site/test"
+            rm -f "$GITHUB_WORKSPACE/_site/test/CNAME"
+            if [ -f "$GITHUB_WORKSPACE/_site/cv.pdf" ]; then cp "$GITHUB_WORKSPACE/_site/cv.pdf" "$GITHUB_WORKSPACE/_site/test/cv.pdf"; fi
+            echo "Preview built from preview@$(git rev-parse --short HEAD)"
+          else
+            echo "No preview branch; skipping."
+          fi
 
       - name: Upload the site
         uses: actions/upload-pages-artifact@v3
