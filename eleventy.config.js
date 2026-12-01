@@ -85,6 +85,9 @@ export default function (eleventyConfig) {
   }
 
   eleventyConfig.addDataExtension("yml,yaml", (contents) => yaml.load(contents));
+  // SITE_PREVIEW=1: the build served at /test/ from the `preview` branch (see deploy.yml). Every page
+  // is kept out of search engines and carries a banner saying it is not the live site.
+  eleventyConfig.addGlobalData("sitePreview", process.env.SITE_PREVIEW === "1");
   eleventyConfig.addGlobalData("build", { date: BUILD, iso: BUILD.toISOString().slice(0, 10), year: BUILD.getUTCFullYear() });
 
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
