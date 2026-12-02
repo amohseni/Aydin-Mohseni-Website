@@ -5,10 +5,11 @@
 # (laptop: 0. Plan/_Promotion Materials/_AM Dossier/_Teaching Materials, 27 Aug 2026).
 
 # Teaching materials I've written. The primer is its own repo (amohseni/AI-Safety-Fundamentals),
-# copied to /teaching/primer-on-ai/ by the deploy workflow.
+# published on the ∃xProof AI site at exproof.ai/primer/ (moved 2026-12-02 so Daniel Herrmann can co-edit it).
+# The old address /teaching/primer-on-ai/ redirects there page by page (deploy workflow).
 materials:
   - title: "A Primer on AI"
-    href: "/teaching/primer-on-ai/"
+    href: "https://exproof.ai/primer/"
     summary: "An interactive introduction to how modern AI systems work, from a single neuron to the alignment problem. I wrote it for graduate students teaching themselves the technical background for AI safety research. Each page answers one question with one interactive tool."
 
 courses:

@@ -62,10 +62,10 @@ Run after a build, from the repository root. Each takes the same `PATH_PREFIX` t
 5. copies the same CV to every old WordPress CV address listed in `src/_data/legacy_cv_paths.yml`, so old links serve the current CV;
 6. runs the model tests (`tools/test-models-agency.mjs`, `tools/test-models-community.mjs`);
 7. runs the three checks (link and layout checks block the deploy; the consistency check only warns);
-8. copies `docs/` of the public repository `amohseni/AI-Safety-Fundamentals` (A Primer on AI) to `_site/teaching/primer-on-ai/`, after the checks, since the primer has its own;
+8. writes a redirect at `_site/teaching/primer-on-ai/` for every page of A Primer on AI (read from the public repository `amohseni/AI-Safety-Fundamentals`) to the same page at `https://exproof.ai/primer/` (`tools/primer-redirects.mjs`);
 9. uploads `_site` and deploys it to GitHub Pages.
 
-The primer is published at `/teaching/primer-on-ai/`. A change to the primer reaches this site at the next nightly build, or at once by running this workflow by hand.
+Since 2026-12-02 the primer is published on the ∃xProof AI site, at `https://exproof.ai/primer/`, by that site's deploy workflow, so that Daniel Herrmann can co-edit it. This site only redirects the old addresses; a page added to the primer gets its redirect at the next nightly build.
 
 GitHub disables scheduled workflows in a public repository after 60 days without activity. If the nightly run stops, re-enable it from the Actions tab.
 
