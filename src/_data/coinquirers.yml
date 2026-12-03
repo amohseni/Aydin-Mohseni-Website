@@ -15,7 +15,7 @@
 
 - name: "Cailin O'Connor"
   display: "Cailin O'Connor"
-  url: "http://cailinoconnor.com"
+  url: "https://cailinoconnor.com/"
   url_source: old-site, fetched
   works: [best-paper, red-king]
   also: "PhD co-chair (with Simon Huttegger)."

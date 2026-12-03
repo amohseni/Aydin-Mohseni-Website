@@ -26,7 +26,7 @@
   summary_sources: ["arXiv:2611.23322 abstract"]
   exproof: ""
   verified: arxiv
-  verify_note: "Posted to arXiv 15 Nov 2026 (v1; cs.AI, cs.GT). Code link from the arXiv comments field. CV: Preprints (E2 Mutualism, E1 Science-AI), per Aydin 19 Nov 2026."
+  verify_note: "Posted to arXiv 17 Nov 2026 (v1; cs.AI, cs.GT). Code link from the arXiv comments field. CV: Preprints (E2 Mutualism, E1 Science-AI), per Aydin 19 Nov 2026."
 
 - slug: science-ai
   title: "Why and How to Do Science When AI Is Better at It: A Framework Grounded in Human Understanding and Direction"
