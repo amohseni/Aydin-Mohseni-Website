@@ -1,0 +1,79 @@
+# The figure archive: every live figure written for this site, with its caption.
+# Each `id` is a module in src/assets/js/models/<id>.js that exports mount(container, options).
+#   status: home     shown on the home page now (in the slot given by `slot`)
+#           archive  retired from the home page; still shown on /figures/
+#           idea     planned, not built (not shown)
+# To refresh the home page, move a figure between `home` and `archive` and give the new one the
+# freed slot. Slots: dynamics (the figure above the strands), and one per strand slug in strands.yml.
+# Captions lead with the finding. MAINTAINING.md has the checklist for adding a figure.
+
+- id: chaos
+  title: "Selection need not converge"
+  status: home
+  slot: dynamics
+  added: 2026-10-30
+  aspect: "10 / 9"
+  options: { mode: "hero" }
+  caption: "Selection, the process behind biological and cultural evolution and behind the probabilistic learning of modern AI, need not converge to any design that anyone predicted or chose. Here it runs on a game with four strategies. Started near the center, the orbit never settles: it folds into a strange attractor, and nearby starts drift apart. The same orbit can be read as a population evolving or as one learner learning. Drag to rotate."
+  summary: "The replicator dynamics for a four-strategy game, read as a population under selection or as one learner using exponential weights. Its orbits fold into a strange attractor."
+  source: "Arneodo, Coullet and Tresser (1980); Skyrms (1992); Sandholm (2010)"
+
+- id: mutualism
+  title: "Mutualism under capability asymmetry"
+  status: home
+  slot: ai-safety
+  added: 2026-11-29
+  aspect: "16 / 10"
+  caption: "Humans and an AI bargain over resources. While the AI needs human labor, it pays humans more than they had before AI. As its capability grows it stops needing them, and then only alignment keeps humans whole: the alignment required rises toward 1. Drag the sliders to explore."
+  summary: "Asymmetric Nash bargaining between humans and an AI along a path of growing AI capability, and the alignment mutualism then requires."
+  source: "Mohseni, Human–AI Mutualism Is Unstable under Capability Asymmetry (arXiv:2611.23322)"
+  paper_slug: ""
+
+- id: funding
+  title: "Funding the capability-resource gap"
+  status: home
+  slot: metascience
+  added: 2026-11-29
+  aspect: "16 / 10"
+  caption: "Fifty researchers, placed by resources and capability, and one budget spent three ways. Funding the gap between capability and resources moves every researcher left of the frontier onto it, and adds about twice the research output of funding track records or funding the underfunded."
+  summary: "Researchers in capability-resource space under three grant strategies, with the research output each adds."
+  source: "Mohseni, DeDeo and Zollman, A model of optimal science funding: targeting the capability-resource gap"
+  paper_slug: bayesian-grant-funding
+
+- id: causation
+  title: "A causal model as a fragment"
+  status: home
+  slot: methods
+  added: 2026-11-29
+  aspect: "16 / 10"
+  caption: "Causal reasoning is still probabilistic. An agent's credences range over many variables, with no arrows. She attends to a fragment; variables left outside act as interventions on it, and the fragment then reads as a causal model. A causal question becomes a conditional probability."
+  summary: "From a rich algebra of variables to a fragment that reads as a causal model, with interventions as variables outside it."
+  source: "Herrmann, Levinstein, Mohseni and Rushing, A Bayesian Reduction of Causation (PSA 2026)"
+  paper_slug: bayesian-causation
+
+- id: hypotheses
+  title: "Refining a hypothesis space"
+  status: archive
+  added: 2026-10-30
+  aspect: "16 / 10"
+  caption: "A learner's hypotheses about a coin's chance of heads, each cell as tall as its probability, with a catch-all for the values it has not named. When the catch-all grows probable enough, it splits into new named hypotheses."
+  summary: "Bayesian updating within a partition with a catch-all, which splits into new hypotheses as it gains probability."
+  source: "London and Mohseni, Learning the Value of Value Learning (arXiv:2511.17714)"
+
+- id: community
+  title: "A community learning on a network"
+  status: archive
+  added: 2026-10-30
+  aspect: "16 / 10"
+  caption: "Twelve agents try two actions, one slightly better, and share results with the agents they are linked to. A node's shade is its credence that the better action is better. Blue: the community settles on it. Red: it locks in on the worse one."
+  summary: "Agents try two actions and share results with their neighbors, settling on the better action or locking in on the worse."
+  source: "Bala and Goyal (1998); Zollman (2007)"
+
+- id: reflection
+  title: "Reflection"
+  status: archive
+  added: 2026-10-30
+  aspect: "16 / 10"
+  caption: "Possible futures of an agent's credence that a coin is biased toward heads, simulated from its own probabilities. For a Bayesian, their average (red) stays level, as Reflection requires. The toggle shows an agent who expects to change its mind."
+  summary: "Simulated futures of a Bayesian agent's credence, whose average stays level, against an agent who expects to change its mind."
+  source: "van Fraassen (1984)"

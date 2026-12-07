@@ -47,10 +47,11 @@
   venue: "Philosophy of Science Association Biennial"   # CV: "Philosophy of Science Biennial Conference"; this site's name for the series (as for New Orleans and Pittsburgh, and on exproof.ai)
   city: "San Diego"
   date: "2026-11"
+  until: "2026-11-22"   # last day of PSA2026 (19-22 Nov 2026, philsci.org/psa_2026.php, read 28 Nov 2026)
   invited: false
   video: ""
   with: ["Daniel Herrmann"]
-  note: "Month from exproof.ai publications.html ('upcoming, November 2026'); the CV gives the year only. Exact day not known."
+  note: "Month from exproof.ai publications.html ('upcoming, November 2026'); the CV gives the year only. Exact day not known; the meeting ran 19-22 November 2026."
   cv_id: P12
 - title: "A Bayesian Reduction of Causation"
   paper_slug: bayesian-causation

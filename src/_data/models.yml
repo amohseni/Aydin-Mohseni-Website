@@ -82,7 +82,7 @@
   kind: research
   summary: "How individual confirmation bias, combined with selective or distorted news reporting, can lead to belief polarization."
   app: "https://amohseni.shinyapps.io/Reporting-and-Bias-Beta/"
-  code: "https://github.com/amohseni/ConfirmationBias-News-BeliefPolarization"
+  code: "https://github.com/amohseni/Reporting-and-Bias-Alpha"
   paper_slug: best-paper
   image: "/wp-content/uploads/2018/06/NB01-300x162.png"
   images: ["/wp-content/uploads/2018/06/NB01-300x162.png", "/wp-content/uploads/2018/06/NB02-300x154.png"]
@@ -139,7 +139,7 @@
   kind: teaching
   summary: "A bidding strategy that balances bidding low to keep surplus against bidding high enough to win, with competitors' bids modeled as normally distributed around an average."
   app: "https://amohseni.shinyapps.io/Optimal-Strategy-for-First-Price-Sealed-Bid-Auction/"
-  code: "https://github.com/amohseni/Optimal-Strategy-for-First-Price-Sealed-Bid-Auction"
+  code: ""   # the repository amohseni/Optimal-Strategy-for-First-Price-Sealed-Bid-Auction is private (28 Nov 2026), so the link 404s for visitors; restore it if the repository is made public
   paper_slug: ""
   image: "/wp-content/uploads/2025/04/Screenshot-2025-04-15-at-12.28.06%E2%80%AFAM.png"
   images: ["/wp-content/uploads/2025/04/Screenshot-2025-04-15-at-12.28.06%E2%80%AFAM.png", "/wp-content/uploads/2025/04/Screenshot-2025-04-15-at-12.28.15%E2%80%AFAM.png"]
