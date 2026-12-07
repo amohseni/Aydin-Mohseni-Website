@@ -374,21 +374,21 @@
   verify_note: "The CV of 30 Oct 2026 drops W6 ('A Bayesian Model of Optimal Grant Funding'), so the two entries are one paper. Summary and model links come from the old Computational Models page ('Optimal Grant Funding for Scientific Production')."
 
 - slug: principal-agent
-  title: "AI Alignment as a Principal-Agent Problem"
+  title: "Selection for Sycophancy When AI Advisers Know More Than Their Evaluators"
   authors: ["Aydin Mohseni", "L. G. Demo"]
-  year: ""
+  year: 2026
   status: in-progress
   venue: ""
   links:
+    preprint: "/assets/papers/Mohseni-Demo-Selection-for-Sycophancy.pdf"
     slides: "/assets/slides/principal-agent.pdf"
   strand: ai-safety
   selected: true
-  summary: "Formal models of delegation, incentives, and misalignment."
-  summary_sources: ["exproof.ai publications.html"]
-  summary_unconfirmed: "The old Research page adds: agents that optimize for reward rather than for the principal's intentions can outperform aligned agents. Not shown until Aydin confirms (docs/OPEN-QUESTIONS.md)."
+  summary: "When an AI agent can see the principal's opinion, no rating of the agent's answers gives honesty a strict advantage, even a correct Bayesian rating: honest agents create credibility that sycophants exploit. Three simple mechanisms restore honesty with sparse checking."
+  summary_sources: ["preprint abstract"]
   exproof: "https://exproof.ai/delegation.html"
-  verified: cv
-  verify_note: "The old page linked a placeholder URL (/research/PREPRINT-URL-IF-ANY); no pre-print exists."
+  verified: preprint
+  verify_note: "Preprint PDF posted on the site, not on arXiv, so status stays in-progress (status preprint means arXiv and needs links.arxiv). Title changed from 'AI Alignment as a Principal-Agent Problem'; talks keep their own titles. CV not yet updated."
 
 - slug: goodmans-riddle
   title: "Goodman's Riddle & the Replicability of Interaction Effects"
